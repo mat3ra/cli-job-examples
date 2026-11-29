@@ -5,17 +5,21 @@ Adapted from: https://workshop2023.berkeleygw.org
 In this example we will calculate the quasiparticle band structure of silicon
 using the LDA and GW approximations.
 
-## 1. mf-qe
+The calculation runs as seven steps, one directory each. The prefix names the
+code used in that step:
 
-Perform DFT calculations using Quantum ESPRESSO and convert QE outputs to
-BerkeleyGW input format.
+- Steps 1–4 (`qe-*`): DFT mean-field calculations with Quantum ESPRESSO, with
+  the wavefunctions converted to BerkeleyGW format.
+- Steps 5–7 (`bgw-*`): GW calculation with BerkeleyGW.
 
-### 1.1 SCF
+`link_files.sh` links the files that each step reads from the earlier steps.
+
+## 1-qe-scf
 In this directory we perform standard SCF calculation and obtain charge
 densities which will be used to generate all the other WFNs with Quantum
 ESPRESSO.
 
-### 1.2 Mean-field wavefunction
+## 2-qe-wfn
 In this directory we perform a non-self-consistent (NSCF) mean-field
 calculation to generate all of the Bloch states needed for the subsequent GW
 calculations.  The resulting wavefunction file will then be read as `WFN` by
@@ -48,7 +52,7 @@ the Epsilon code, and `WFN_inner` by the Sigma code.
 7. Take a look at the output file. Use `wfn_rho_vxc_info.x` to inspect the
    k-points in the `WFN` file.
 
-###  1.3 MF/Epsilon (WFNq)
+## 3-qe-wfnq
 In this directory we perform a non-self-consistent (NSCF) mean-field
 calculation to generate all of the Bloch states needed for the subsequent GW
 calculations. The resulting wavefunction file will then be read as `WFNq` by
@@ -78,7 +82,7 @@ the Epsilon code.
 7. Take a look at the output file. Use `wfn_rho_vxc_info.x` to inspect the
    k-points in the `WFN` file.
 
-### 1.4 MF/Bandstructure
+## 4-qe-wfn-bandstructure
 In this directory we perform a non-self-consistent (NSCF) mean-field
 calculation to generate all of the Bloch states needed for the subsequent GW
 calculations.  The resulting wavefunction file will then be read as `WFN_co`
@@ -97,23 +101,26 @@ by the Inteqp code.
 4. Take a look at the output file. Use `wfn_rho_vxc_info.x` to inspect the
 k-points in the `WFN` file.
 
-## 2. bgw-qe
-Perform GW calculation using BerkeleyGW code.
-
-### 2.1 BGW/Epsilon
+## 5-bgw-epsilon
 In this step we calculate the RPA dielectric matrix of silicon using the
 Epsilon code from BerkeleyGW.
 
-### 2.2 BGW/Sigma
+## 6-bgw-sigma
 In this step we calculate the GW quasiparticle energies for silicon using
 the Sigma code from BerkeleyGW.
 
-Descend into the `bandstructure` directory to calculate an interpolated
-quasiparticle bandstructure with the inteqp code.
+## 7-bgw-inteqp
+In this step we calculate an interpolated quasiparticle bandstructure with
+the inteqp code from BerkeleyGW.
 
 ## Instructions
 
-1. Review and run `bash run-all.sh`.
+1. Review and run `bash run-all.sh`. Each step runs as
+   `$EXEC_CMD_QE $MPI_LAUNCHER pw.x ...` (or `$EXEC_CMD_BGW ...` for the
+   BerkeleyGW steps). `EXEC_CMD_QE`/`EXEC_CMD_BGW` are set by `module load`
+   and point to the application container, whose own `mpirun` is used.
+   `MPI_LAUNCHER` defaults to `mpirun -np 2`; override it to change the number
+   of processes, e.g. `MPI_LAUNCHER="mpirun -np 16" bash run-all.sh`.
 2. Make bandstructure plot:
 
 ```
@@ -125,7 +132,7 @@ source .venv/bin/activate
 pip install numpy matplotlib
 
 # run plot script
-cd 2-bgw-qe/2-sigma/bandstructure
+cd 7-bgw-inteqp
 python3 2-plot_bandstructure.py
 ```
 

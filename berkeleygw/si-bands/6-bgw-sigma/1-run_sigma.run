@@ -1,0 +1,4 @@
+#!/bin/bash
+# EXEC_CMD_BGW is set via `module load`; the MPI launcher is part of the container, hence it follows $EXEC_CMD_BGW
+: "${MPI_LAUNCHER:=mpirun -np 2}"
+$EXEC_CMD_BGW $MPI_LAUNCHER sigma.real.x | tee sigma.out

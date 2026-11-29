@@ -1,0 +1,4 @@
+#!/bin/bash
+# EXEC_CMD_QE is set via `module load`; the MPI launcher is part of the container, hence it follows $EXEC_CMD_QE
+: "${MPI_LAUNCHER:=mpirun -np 2}"
+$EXEC_CMD_QE $MPI_LAUNCHER pw.x -in scf.in | tee scf.out
