@@ -121,7 +121,8 @@ the inteqp code from BerkeleyGW.
    and point to the application container, whose own `mpirun` is used.
    `MPI_LAUNCHER` defaults to `mpirun -np 2`; override it to change the number
    of processes, e.g. `MPI_LAUNCHER="mpirun -np 16" bash run-all.sh`.
-2. Make bandstructure plot:
+2. Make bandstructure plot. The script uses the band structure helpers from the
+   `mat3ra-notebooks-utils` package, which requires Python 3.10 or newer:
 
 ```
 # create and activate python virtualenv
@@ -129,7 +130,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 
 # install python packages
-pip install numpy matplotlib
+pip install "mat3ra-notebooks-utils @ git+https://github.com/mat3ra/api-examples@9e259eadd8d655ccf5d4f1455afc06c746c2ec62" numpy matplotlib
 
 # run plot script
 cd 7-bgw-inteqp
@@ -138,9 +139,9 @@ python3 2-plot_bandstructure.py
 
 The plot is saved as `Si_bands.pdf`. It is wellknown that standard DFT under
 estimates semiconductor bandgap. With GW approximation, the bandgap value is
-more closer to the experimental value.
+more closer to the experimental value. The LDA bands are labelled `mean-field`.
 
 ```
-LDA gap: 0.483 eV
+mean-field gap: 0.483 eV
 GW gap: 1.137 eV
 ```
