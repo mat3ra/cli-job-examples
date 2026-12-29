@@ -130,7 +130,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 
 # install python packages
-pip install "mat3ra-notebooks-utils @ git+https://github.com/mat3ra/api-examples@9e259eadd8d655ccf5d4f1455afc06c746c2ec62" numpy matplotlib
+pip install "mat3ra-notebooks-utils @ git+https://github.com/mat3ra/api-examples@d45e4dfea85854ab621fa61a0c952240d21424f7" numpy matplotlib
 
 # run plot script
 cd 7-bgw-inteqp
